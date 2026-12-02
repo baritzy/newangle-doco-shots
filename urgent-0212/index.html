@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>הערות AI הכי דחופות · 2.12</title>
+<style>
+:root{--bg:#121213;--card:#1c1c1e;--line:#2e2e31;--text:#f0f0f2;--muted:#a0a0a8;--accent:#e2b552;--accent-ink:#1a1407;--now:#2a2619}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,"Segoe UI",Arial,sans-serif;line-height:1.5}
+.wrap{max-width:1180px;margin:0 auto;padding:28px 16px 64px}
+h1{font-size:26px;margin:0 0 4px;letter-spacing:-.2px}
+.sub{color:var(--muted);margin:0 0 20px;font-size:15px}
+.tc{font-variant-numeric:tabular-nums;direction:ltr;unicode-bidi:isolate;font-weight:700}
+.sfx{color:var(--accent);font-weight:700}
+#playAll{display:block;width:100%;background:var(--accent);color:var(--accent-ink);border:0;border-radius:10px;padding:16px;font-size:20px;font-weight:700;cursor:pointer;margin-bottom:14px}
+#playAll:hover{filter:brightness(1.08)}
+.main{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:28px}
+.main video{display:block;width:100%;max-height:62vh;background:#000;border-radius:6px;aspect-ratio:16/9;object-fit:contain}
+.now{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;margin:12px 4px 10px;font-size:18px}
+.now .pos{color:var(--muted);font-size:14px;font-variant-numeric:tabular-nums}
+.now .kind{font-size:12px;color:var(--muted);border:1px solid var(--line);border-radius:20px;padding:1px 8px}
+.ctrls{display:flex;gap:8px}
+.ctrls button{flex:1;background:#2a2a2e;color:var(--text);border:1px solid var(--line);border-radius:8px;padding:11px 8px;font-size:16px;cursor:pointer}
+.ctrls button:hover{background:#333338}
+h2{font-size:19px;margin:28px 0 12px;display:flex;gap:8px;align-items:baseline}
+h2 small{color:var(--muted);font-weight:400;font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px;display:flex;flex-direction:column;gap:8px}
+.card.playing{border-color:var(--accent);background:var(--now)}
+.card video{width:100%;aspect-ratio:16/9;object-fit:contain;background:#000;border-radius:5px;display:block}
+.card .meta{display:flex;gap:8px;align-items:baseline}
+.card .n{color:var(--muted);font-size:12px;font-variant-numeric:tabular-nums;min-width:22px}
+.card .t{font-size:15px;flex:1}
+.card .from{background:transparent;color:var(--accent);border:1px solid var(--line);border-radius:6px;padding:6px 10px;font-size:13px;cursor:pointer;align-self:flex-start}
+.card .from:hover{border-color:var(--accent)}
+@media(max-width:600px){h1{font-size:22px}#playAll{font-size:18px;padding:14px}.now{font-size:16px}.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>הערות AI הכי דחופות · 2.12</h1>
+<p class="sub">6 שחור-לבן · 33 צבע (פרלקס) · 25fps</p>
+
+<button id="playAll" type="button">▶ נגן הכל ברצף</button>
+<div class="main">
+  <video id="mv" muted playsinline controls preload="metadata"></video>
+  <div class="now"><span><span class="tc" id="ntc"></span> <span class="sfx" id="nsfx"></span></span><span id="nt"></span><span class="kind" id="nk"></span><span class="pos" id="npos"></span></div>
+  <div class="ctrls">
+    <button type="button" id="prev">→ הקודם</button>
+    <button type="button" id="pp">▶ נגן</button>
+    <button type="button" id="next">הבא ←</button>
+  </div>
+</div>
+
+<h2>שחור-לבן <small id="cbw"></small></h2>
+<div class="grid" id="gbw"></div>
+<h2>צבע <small id="ccol"></small></h2>
+<div class="grid" id="gcol"></div>
+</div>
+<script>
+const SHOTS=[{"id":"v01","tc":"00:02:26","sfx":"","title":"מכתב כתב יד","bw":true},{"id":"v02","tc":"00:05:54","sfx":"","title":"הרבנית נכנסת לרכב","bw":true},{"id":"v03","tc":"00:06:30","sfx":"","title":"שחמט בפארק","bw":true},{"id":"v04","tc":"00:11:47","sfx":"","title":"חסידים כפופים בברוקלין","bw":true},{"id":"v05","tc":"00:12:19","sfx":"","title":"חסידים רוקדים בבית הכנסת","bw":true},{"id":"v06","tc":"00:13:38","sfx":"","title":"OTS הרבי מול נשים","bw":true},{"id":"v07","tc":"00:22:10","sfx":"","title":"הרבי ידיים מונפות","bw":false},{"id":"v08","tc":"00:25:25","sfx":"","title":"חסידים באקסטזה","bw":false},{"id":"v09","tc":"00:26:29","sfx":"","title":"הריי\"צ והרבי על הספסל שוט רחב","bw":false},{"id":"v10","tc":"00:26:51","sfx":"","title":"הרבי יוצא מ-770 עם שק מכתבים","bw":false},{"id":"v11","tc":"00:28:06","sfx":"א","title":"הרבי נכנס לבית הכנסת בין ילדים","bw":false},{"id":"v12","tc":"00:28:06","sfx":"ב","title":"ילדים מביטים לאותו כיוון","bw":false},{"id":"v13","tc":"00:28:21","sfx":"","title":"הרבי מחלק מטבעות לילדים","bw":false},{"id":"v14","tc":"00:28:50","sfx":"","title":"הרבי מביט למצלמה חצי פנים","bw":false},{"id":"v15","tc":"00:32:55","sfx":"א","title":"הרבי מצולם בווידאו בהתוועדות","bw":false},{"id":"v16","tc":"00:32:55","sfx":"ב","title":"הרבי מצולם בביתו בידי צלם","bw":false},{"id":"v17","tc":"00:33:18","sfx":"א","title":"הרבי נוטל ידיים","bw":false},{"id":"v18","tc":"00:33:18","sfx":"ב","title":"הרבי אוכל","bw":false},{"id":"v19","tc":"00:33:18","sfx":"ג","title":"הרבי קם מהארוחה","bw":false},{"id":"v20","tc":"00:33:18","sfx":"ד","title":"הרבי מדבר עם ילדה","bw":false},{"id":"v21","tc":"00:33:18","sfx":"ה","title":"הרבי מברך אבא","bw":false},{"id":"v22","tc":"00:33:18","sfx":"ו","title":"חסידים אחרי הרבי עטוף בטלית","bw":false},{"id":"v23","tc":"00:33:39","sfx":"","title":"אברך בחדר בקרת טלפונים","bw":false},{"id":"v24","tc":"00:36:27","sfx":"","title":"הרבי מהורהר על כיסא","bw":false},{"id":"v25","tc":"00:36:54","sfx":"","title":"הרבי ושזר לונג עם פקידים ורבנים","bw":false},{"id":"v26","tc":"00:36:54","sfx":"","title":"הרבי ושזר קלוז","bw":false},{"id":"v27","tc":"00:37:10","sfx":"","title":"שזר וגולדה","bw":false},{"id":"v28","tc":"00:38:40","sfx":"","title":"משה דיין","bw":false},{"id":"v29","tc":"00:38:48","sfx":"","title":"צחנובר והרבי לחיצת יד","bw":false},{"id":"v30","tc":"00:38:48","sfx":"","title":"צחנובר והרבי מעבר לכתף","bw":false},{"id":"v31","tc":"00:40:35","sfx":"","title":"הרבי מול קצינים בגבם","bw":false},{"id":"v32","tc":"00:41:00","sfx":"","title":"מטוס מתקרב למגדלי התאומים","bw":false},{"id":"v33","tc":"00:41:49","sfx":"","title":"הריי\"צ בצבע בספרייה","bw":false},{"id":"v34","tc":"00:42:13","sfx":"","title":"מצלמת מעקב במסדרון","bw":false},{"id":"v35","tc":"00:42:15","sfx":"","title":"רגליים בנעלי אברך על פרקט","bw":false},{"id":"v36","tc":"00:42:20","sfx":"","title":"אברך מתגנב בגבו","bw":false},{"id":"v37","tc":"00:42:25","sfx":"","title":"ידיים אוחזות ערמת ספרים","bw":false},{"id":"v38","tc":"00:43:34","sfx":"","title":"הרבי מתפלל עטוף בטלית","bw":false},{"id":"v39","tc":"00:43:38","sfx":"","title":"הרכב מבעד לשמשה","bw":false}];
+const mv=document.getElementById('mv'),pp=document.getElementById('pp');
+let cur=0;
+const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function build(){
+  const gbw=document.getElementById('gbw'),gcol=document.getElementById('gcol');
+  let nbw=0,ncol=0;
+  SHOTS.forEach((s,i)=>{
+    const el=document.createElement('div');el.className='card';el.id='c'+s.id;
+    el.innerHTML='<video src="'+s.id+'.mp4" poster="'+s.id+'.jpg" muted playsinline controls preload="none"></video>'+
+      '<div class="meta"><span class="n">'+(i+1)+'</span><span><span class="tc">'+s.tc+'</span>'+(s.sfx?' <span class="sfx">'+s.sfx+'</span>':'')+'</span><span class="t">'+esc(s.title)+'</span></div>'+
+      '<button type="button" class="from">▶ נגן ברצף מכאן</button>';
+    el.querySelector('.from').onclick=()=>{load(i,true);mv.scrollIntoView({behavior:'smooth',block:'center'})};
+    el.querySelector('video').addEventListener('play',()=>mv.pause());
+    (s.bw?gbw:gcol).appendChild(el);s.bw?nbw++:ncol++;
+  });
+  document.getElementById('cbw').textContent=nbw+' שוטים';
+  document.getElementById('ccol').textContent=ncol+' שוטים';
+}
+function pauseCards(){document.querySelectorAll('.card video').forEach(v=>v.pause())}
+function load(i,play){
+  cur=(i+SHOTS.length)%SHOTS.length;const s=SHOTS[cur];
+  mv.src=s.id+'.mp4';mv.poster=s.id+'.jpg';
+  document.getElementById('ntc').textContent=s.tc;document.getElementById('nsfx').textContent=s.sfx;
+  document.getElementById('nt').textContent=s.title;
+  document.getElementById('nk').textContent=s.bw?'שחור-לבן':'צבע';
+  document.getElementById('npos').textContent=(cur+1)+' / '+SHOTS.length;
+  document.querySelectorAll('.card.playing').forEach(c=>c.classList.remove('playing'));
+  document.getElementById('c'+s.id).classList.add('playing');
+  const nx=SHOTS[(cur+1)%SHOTS.length];const l=new Image();l.src=nx.id+'.jpg';
+  if(play){pauseCards();mv.play().catch(()=>{})}
+}
+mv.addEventListener('ended',()=>{if(cur<SHOTS.length-1)load(cur+1,true);else{pp.textContent='▶ נגן'}});
+mv.addEventListener('play',()=>{pauseCards();pp.textContent='❚❚ השהה'});
+mv.addEventListener('pause',()=>{pp.textContent='▶ נגן'});
+document.getElementById('playAll').onclick=()=>{load(0,true);mv.scrollIntoView({behavior:'smooth',block:'center'})};
+document.getElementById('prev').onclick=()=>load(cur-1,true);
+document.getElementById('next').onclick=()=>load(cur+1,true);
+pp.onclick=()=>{mv.paused?(pauseCards(),mv.play().catch(()=>{})):mv.pause()};
+document.addEventListener('keydown',e=>{
+  if(e.target.tagName==='BUTTON'||e.target.tagName==='VIDEO')return;
+  if(e.key==='ArrowLeft'){load(cur+1,true);e.preventDefault()}
+  else if(e.key==='ArrowRight'){load(cur-1,true);e.preventDefault()}
+  else if(e.key===' '){pp.click();e.preventDefault()}
+});
+build();load(0,false);
+</script>
+</body>
+</html>
