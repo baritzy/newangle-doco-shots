@@ -24,7 +24,11 @@ p:last-child{margin-bottom:0}
 .stat b{display:block;font-size:24px;line-height:1.2}
 .stat span{font-size:13px;color:var(--muted)}
 ul.shots{list-style:none;margin:0;padding:0}
-ul.shots li{display:grid;grid-template-columns:64px 1fr;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+ul.shots li{display:grid;grid-template-columns:52px 1fr 220px;grid-template-areas:"num txt med";gap:14px;padding:14px 0;border-bottom:1px solid var(--line);align-items:start}
+ul.shots li>.num{grid-area:num}ul.shots li>.med{grid-area:med}ul.shots li>span:last-child{grid-area:txt}
+.med{width:100%;aspect-ratio:16/9;border-radius:8px;background:#000;display:block;object-fit:cover}
+.med.none{background:transparent}
+@media (max-width:600px){ul.shots li{grid-template-columns:44px 1fr;grid-template-areas:"num txt" "num med"}.med.none{display:none}}
 ul.shots li:last-child{border-bottom:0}
 .num{font-weight:700;font-variant-numeric:tabular-nums;font-size:17px}
 .name{font-weight:600}
@@ -36,12 +40,12 @@ ul.shots li:last-child{border-bottom:0}
 </head>
 <body>
 <div class="wrap">
-<h1>דוקו הרבי: מענה להערות של טל ויגאל</h1>
+<h1>דוקו הרבי: מענה להערות על השחור-לבן</h1>
 <p class="sub">New Angle · איתן ונדב · 3.12.2026</p>
 
 <div class="card">
-<p>יגאל, טל, שלום,</p>
-<p>עברנו יחד, שוט אחרי שוט, על כל ההערות שלכם על השחור-לבן (62 שוטים, מהפתיחה ועד 82ב). תודה על הדיוק והפירוט. כאן מרוכז מה אנחנו מתקנים, מה נפתר בעריכה, מה נשמח להחליט יחד איתכם, ואיפה לדעתנו השוט כבר עובד ואפשר להשאיר אותו כמו שהוא.</p>
+<p><b>הדף הזה מתייחס להערות על השוטים בשחור-לבן בלבד</b> (מהפתיחה ועד 82ב). השוטים הצבעוניים לא כלולים כאן: כפי שסיכמנו, את הפרלקס בצבע עושים בצד שלכם.</p>
+<p>עברנו יחד, שוט אחרי שוט, על כל ההערות. תודה על הדיוק והפירוט. כאן מרוכז מה אנחנו מתקנים, מה נפתר בעריכה, מה נשמח להחליט יחד איתכם, ואיפה לדעתנו השוט כבר עובד ואפשר להשאיר אותו כמו שהוא.</p>
 <p>חשוב לנו שתראו גם את היקף העבודה: כל תיקון בשוט מונפש הוא ייצור מחדש של התמונה או של הווידאו, ובדרך כלל כמה ניסיונות עד שהתוצאה טובה. לכן אנחנו מתמקדים במה שהצופה באמת ירגיש.</p>
 <div class="stats">
 <div class="stat"><b>11</b><span>תוקנו ומוכנים</span></div>
@@ -61,17 +65,17 @@ ul.shots li:last-child{border-bottom:0}
 <h2><span class="dot g"></span>תוקנו לפי ההערות ומוכנים (11)</h2>
 <p class="lead">מסבב התיקונים של 1.12. מבחינתנו אפשר להכניס לעריכה.</p>
 <ul class="shots">
-<li><span class="num">2</span><span><span class="name">עם אביו</span><span class="req">הצטיירות של שנייה, קודם הרבי והילד ואחר כך הנוף, 5 שניות.</span></span></li>
-<li><span class="num">4</span><span><span class="name">האח ישראל אריה לייב</span></span></li>
-<li><span class="num">5</span><span><span class="name">האב קורא</span></span></li>
-<li><span class="num">7</span><span><span class="name">צעיר בחליפה</span></span></li>
-<li><span class="num">8</span><span><span class="name">מול המראה</span></span></li>
-<li><span class="num">16</span><span><span class="name">חיה מושקה</span><span class="req">נוספה תנועה קטנה של היד.</span></span></li>
-<li><span class="num">19</span><span><span class="name">קוראת ליד החלון</span></span></li>
-<li><span class="num">20</span><span><span class="name">האדמו"ר השישי</span><span class="req">המנורה תוקנה לשבעה קנים, ונוספה תנועת יד.</span></span></li>
-<li><span class="num">21</span><span><span class="name">המשפחה מול המצלמה</span><span class="req">נוסף פלאש של מצלמה.</span></span></li>
-<li><span class="num">30</span><span><span class="name">שיחה על הספסל</span></span></li>
-<li><span class="num">32</span><span><span class="name">מכתב נשלח, מכתב נקרא</span><span class="req">נוסף קו הפרדה לבן בין שתי הדמויות.</span></span></li>
+<li><span class="num">2</span><video class="med" src="m/2.mp4" poster="m/2.jpg" controls muted playsinline loop preload="none"></video><span><span class="name">עם אביו</span><span class="req">הצטיירות של שנייה, קודם הרבי והילד ואחר כך הנוף, 5 שניות.</span></span></li>
+<li><span class="num">4</span><video class="med" src="m/4.mp4" poster="m/4.jpg" controls muted playsinline loop preload="none"></video><span><span class="name">האח ישראל אריה לייב</span></span></li>
+<li><span class="num">5</span><video class="med" src="m/5.mp4" poster="m/5.jpg" controls muted playsinline loop preload="none"></video><span><span class="name">האב קורא</span></span></li>
+<li><span class="num">7</span><video class="med" src="m/7.mp4" poster="m/7.jpg" controls muted playsinline loop preload="none"></video><span><span class="name">צעיר בחליפה</span></span></li>
+<li><span class="num">8</span><video class="med" src="m/8.mp4" poster="m/8.jpg" controls muted playsinline loop preload="none"></video><span><span class="name">מול המראה</span></span></li>
+<li><span class="num">16</span><video class="med" src="m/16.mp4" poster="m/16.jpg" controls muted playsinline loop preload="none"></video><span><span class="name">חיה מושקה</span><span class="req">נוספה תנועה קטנה של היד.</span></span></li>
+<li><span class="num">19</span><video class="med" src="m/19.mp4" poster="m/19.jpg" controls muted playsinline loop preload="none"></video><span><span class="name">קוראת ליד החלון</span></span></li>
+<li><span class="num">20</span><video class="med" src="m/20.mp4" poster="m/20.jpg" controls muted playsinline loop preload="none"></video><span><span class="name">האדמו"ר השישי</span><span class="req">המנורה תוקנה לשבעה קנים, ונוספה תנועת יד.</span></span></li>
+<li><span class="num">21</span><video class="med" src="m/21.mp4" poster="m/21.jpg" controls muted playsinline loop preload="none"></video><span><span class="name">המשפחה מול המצלמה</span><span class="req">נוסף פלאש של מצלמה.</span></span></li>
+<li><span class="num">30</span><video class="med" src="m/30.mp4" poster="m/30.jpg" controls muted playsinline loop preload="none"></video><span><span class="name">שיחה על הספסל</span></span></li>
+<li><span class="num">32</span><video class="med" src="m/32.mp4" poster="m/32.jpg" controls muted playsinline loop preload="none"></video><span><span class="name">מכתב נשלח, מכתב נקרא</span><span class="req">נוסף קו הפרדה לבן בין שתי הדמויות.</span></span></li>
 </ul>
 </div>
 
@@ -79,26 +83,26 @@ ul.shots li:last-child{border-bottom:0}
 <h2><span class="dot b"></span>נתקן (19 שוטים ופתיח)</h2>
 <p class="lead">כאן ההערה נכונה ואנחנו מבצעים אותה.</p>
 <ul class="shots">
-<li><span class="num">פתיח</span><span><span class="name">הכיתוב בפתיח</span><span class="what">נעצב מחדש את הכיתוב ונתאים זמני נשימה. נשמח לרפרנס מכם לסגנון ולקצב.</span></span></li>
-<li><span class="num">6</span><span><span class="name">מול מפת העולם</span><span class="what">נתאים את סגנון הרישום לשאר השוטים.</span></span></li>
-<li><span class="num">23</span><span><span class="name">החתן והכלה תחת החופה</span><span class="what">נתקן את הפנים של הכלה, שתהיה קרובה יותר לחיה מושקה ופחות "דוגמנית".</span></span></li>
-<li><span class="num">27</span><span><span class="name">ההזמנה לחתונה</span><span class="what">היד ניתקת מהשרוול בזמן הוצאת המכתב. נייצר מחדש.</span></span></li>
-<li><span class="num">28ב</span><span><span class="name">הוא מושך אותה</span><span class="what">הוא יזוז אחורה כשהוא מושך אותה, והדמויות שמסביב יזוזו מעט.</span></span></li>
-<li><span class="num">29</span><span><span class="name">על ספסל בפריז</span><span class="what">המקל מוכפל בגרסה הנוכחית. נתקן.</span></span></li>
-<li><span class="num">33</span><span><span class="name">האדמו"ר מפציר</span><span class="what">הריי"ץ כותב והאותיות יוצאות הפוכות. נתקן את הכתיבה.</span></span></li>
-<li><span class="num">42</span><span><span class="name">הכניסה לחצר</span><span class="what">בלי הצטיירות ובלי פייד ללבן. נייצר מחדש, שהרבי יהיה דומה לעצמו גם מהגב.</span></span></li>
-<li><span class="num">44ב</span><span><span class="name">חסידים בשולי העיירה</span><span class="what">נוריד את ההבהובים ותנועות השפתיים, ונייצר מחדש לפי ההערה.</span></span></li>
-<li><span class="num">48</span><span><span class="name">המיקרופון הישן</span><span class="what">נחליף למיקרופון קטן ותקופתי. את שאר ההערות (גודל הזוג, הקהל, כיוון המבטים, הטיית הראש) לא נוכל לכוון ברמת הדיוק הזו במסגרת הנוכחית.</span></span></li>
-<li><span class="num">49</span><span><span class="name">עיני הרבי</span><span class="what">נקטין את כיווץ העיניים.</span></span></li>
-<li><span class="num">51</span><span><span class="name">הארון נישא ברחוב</span><span class="what">נייצר מחדש לפי ההערות, כולל האנשים ברקע שהולכים לכיוון אחר.</span></span></li>
-<li><span class="num">53</span><span><span class="name">ארוחה במטבח</span><span class="what">נזקין את נחמה דינה, היא תערבב בסיר והוא יאכל, ונתקן את העיניים שלו. (התמונה אושרה בסטוריבורד, ובכל זאת נתקן.)</span></span></li>
-<li><span class="num">54</span><span><span class="name">הכיסא הריק</span><span class="what">ניצור שוני בין האברכים ונטפל בסיבוב הראש.</span></span></li>
-<li><span class="num">70</span><span><span class="name">יוצא מן האולם</span><span class="what">הנשים באמת דומות מדי. נייצר מחדש. (התמונה אושרה בסטוריבורד, ובכל זאת נתקן.)</span></span></li>
-<li><span class="num">73</span><span><span class="name">מביט מן הצד</span><span class="what">נייצר מחדש: הפריים מתחיל בלי גוראריה, והוא נכנס לפריים.</span></span></li>
-<li><span class="num">74</span><span><span class="name">ליד המיקרופונים</span><span class="what">נייצר מחדש, שהחסידים לא יהנהנו כולם יחד ולא יהיו דומים. את פרטי הבימוי (המגבעת, היד על היד) ננסה לקבל ככל שהמודל מאפשר.</span></span></li>
-<li><span class="num">76ב</span><span><span class="name">הרבי מול המיקרופון</span><span class="what">נתקן את התמונה: הרבי דומה לעצמו, מבט רך, פרופורציות נכונות. (התמונה אושרה בסטוריבורד, ובכל זאת נתקן.)</span></span></li>
-<li><span class="num">78ב</span><span><span class="name">הרבי נואם</span><span class="what">נחליף לקלוזאפ על הרבי נואם, בצבע, בסגנון החדש.</span></span></li>
-<li><span class="num">82ב</span><span><span class="name">סטילס</span><span class="what">דומה מדי לאורי זוהר. נתקן לפי 91ב.</span></span></li>
+<li><span class="num">פתיח</span><span class="med none"></span><span><span class="name">הכיתוב בפתיח</span><span class="what">נעצב מחדש את הכיתוב ונתאים זמני נשימה. נשמח לרפרנס מכם לסגנון ולקצב.</span></span></li>
+<li><span class="num">6</span><video class="med" src="m/6.mp4" poster="m/6.jpg" controls muted playsinline loop preload="none"></video><span><span class="name">מול מפת העולם</span><span class="what">נתאים את סגנון הרישום לשאר השוטים.</span></span></li>
+<li><span class="num">23</span><video class="med" src="m/23.mp4" poster="m/23.jpg" controls muted playsinline loop preload="none"></video><span><span class="name">החתן והכלה תחת החופה</span><span class="what">נתקן את הפנים של הכלה, שתהיה קרובה יותר לחיה מושקה ופחות "דוגמנית".</span></span></li>
+<li><span class="num">27</span><video class="med" src="m/27.mp4" poster="m/27.jpg" controls muted playsinline loop preload="none"></video><span><span class="name">ההזמנה לחתונה</span><span class="what">היד ניתקת מהשרוול בזמן הוצאת המכתב. נייצר מחדש.</span></span></li>
+<li><span class="num">28ב</span><video class="med" src="m/28b.mp4" poster="m/28b.jpg" controls muted playsinline loop preload="none"></video><span><span class="name">הוא מושך אותה</span><span class="what">הוא יזוז אחורה כשהוא מושך אותה, והדמויות שמסביב יזוזו מעט.</span></span></li>
+<li><span class="num">29</span><video class="med" src="m/29.mp4" poster="m/29.jpg" controls muted playsinline loop preload="none"></video><span><span class="name">על ספסל בפריז</span><span class="what">המקל מוכפל בגרסה הנוכחית. נתקן.</span></span></li>
+<li><span class="num">33</span><video class="med" src="m/33.mp4" poster="m/33.jpg" controls muted playsinline loop preload="none"></video><span><span class="name">האדמו"ר מפציר</span><span class="what">הריי"ץ כותב והאותיות יוצאות הפוכות. נתקן את הכתיבה.</span></span></li>
+<li><span class="num">42</span><video class="med" src="m/42.mp4" poster="m/42.jpg" controls muted playsinline loop preload="none"></video><span><span class="name">הכניסה לחצר</span><span class="what">בלי הצטיירות ובלי פייד ללבן. נייצר מחדש, שהרבי יהיה דומה לעצמו גם מהגב.</span></span></li>
+<li><span class="num">44ב</span><video class="med" src="m/44b.mp4" poster="m/44b.jpg" controls muted playsinline loop preload="none"></video><span><span class="name">חסידים בשולי העיירה</span><span class="what">נוריד את ההבהובים ותנועות השפתיים, ונייצר מחדש לפי ההערה.</span></span></li>
+<li><span class="num">48</span><video class="med" src="m/48.mp4" poster="m/48.jpg" controls muted playsinline loop preload="none"></video><span><span class="name">המיקרופון הישן</span><span class="what">נחליף למיקרופון קטן ותקופתי. את שאר ההערות (גודל הזוג, הקהל, כיוון המבטים, הטיית הראש) לא נוכל לכוון ברמת הדיוק הזו במסגרת הנוכחית.</span></span></li>
+<li><span class="num">49</span><video class="med" src="m/49.mp4" poster="m/49.jpg" controls muted playsinline loop preload="none"></video><span><span class="name">עיני הרבי</span><span class="what">נקטין את כיווץ העיניים.</span></span></li>
+<li><span class="num">51</span><video class="med" src="m/51.mp4" poster="m/51.jpg" controls muted playsinline loop preload="none"></video><span><span class="name">הארון נישא ברחוב</span><span class="what">נייצר מחדש לפי ההערות, כולל האנשים ברקע שהולכים לכיוון אחר.</span></span></li>
+<li><span class="num">53</span><video class="med" src="m/53.mp4" poster="m/53.jpg" controls muted playsinline loop preload="none"></video><span><span class="name">ארוחה במטבח</span><span class="what">נזקין את נחמה דינה, היא תערבב בסיר והוא יאכל, ונתקן את העיניים שלו. (התמונה אושרה בסטוריבורד, ובכל זאת נתקן.)</span></span></li>
+<li><span class="num">54</span><video class="med" src="m/54.mp4" poster="m/54.jpg" controls muted playsinline loop preload="none"></video><span><span class="name">הכיסא הריק</span><span class="what">ניצור שוני בין האברכים ונטפל בסיבוב הראש.</span></span></li>
+<li><span class="num">70</span><video class="med" src="m/70.mp4" poster="m/70.jpg" controls muted playsinline loop preload="none"></video><span><span class="name">יוצא מן האולם</span><span class="what">הנשים באמת דומות מדי. נייצר מחדש. (התמונה אושרה בסטוריבורד, ובכל זאת נתקן.)</span></span></li>
+<li><span class="num">73</span><video class="med" src="m/73.mp4" poster="m/73.jpg" controls muted playsinline loop preload="none"></video><span><span class="name">מביט מן הצד</span><span class="what">נייצר מחדש: הפריים מתחיל בלי גוראריה, והוא נכנס לפריים.</span></span></li>
+<li><span class="num">74</span><video class="med" src="m/74.mp4" poster="m/74.jpg" controls muted playsinline loop preload="none"></video><span><span class="name">ליד המיקרופונים</span><span class="what">נייצר מחדש, שהחסידים לא יהנהנו כולם יחד ולא יהיו דומים. את פרטי הבימוי (המגבעת, היד על היד) ננסה לקבל ככל שהמודל מאפשר.</span></span></li>
+<li><span class="num">76ב</span><video class="med" src="m/76b.mp4" poster="m/76b.jpg" controls muted playsinline loop preload="none"></video><span><span class="name">הרבי מול המיקרופון</span><span class="what">נתקן את התמונה: הרבי דומה לעצמו, מבט רך, פרופורציות נכונות. (התמונה אושרה בסטוריבורד, ובכל זאת נתקן.)</span></span></li>
+<li><span class="num">78ב</span><video class="med" src="m/78b.mp4" poster="m/78b.jpg" controls muted playsinline loop preload="none"></video><span><span class="name">הרבי נואם</span><span class="what">נחליף לקלוזאפ על הרבי נואם, בצבע, בסגנון החדש.</span></span></li>
+<li><span class="num">82ב</span><img class="med" src="m/82b.jpg" alt="שוט 82ב" loading="lazy"><span><span class="name">סטילס</span><span class="what">דומה מדי לאורי זוהר. נתקן לפי 91ב.</span></span></li>
 </ul>
 </div>
 
@@ -106,13 +110,13 @@ ul.shots li:last-child{border-bottom:0}
 <h2><span class="dot o"></span>נפתר בעריכה, בלי ייצור מחדש (7)</h2>
 <p class="lead">פתרונות שטל יכול לעשות בטיימליין, מהר יותר ובלי לפגוע במה שכבר טוב בשוט.</p>
 <ul class="shots">
-<li><span class="num">39</span><span><span class="name">נמל ברוקלין</span><span class="what">ההצטיירות נגמרת בשנייה השלישית. מציעים לחתוך אותה בעריכה ולהאט מעט את השוט.</span></span></li>
-<li><span class="num">45</span><span><span class="name">הבעל שם טוב</span><span class="what">האטה של השוט תקטין את התנועות, גם בפה.</span></span></li>
-<li><span class="num">47</span><span><span class="name">נאום האדמו"ר השישי</span><span class="what">הילוך איטי ירכך את התנועות של הריי"ץ.</span></span></li>
-<li><span class="num">52</span><span><span class="name">השולחן ושני החתנים</span><span class="what">היפוך כיוון השוט (רוורס), כך שיסתיים בגוראריה.</span></span></li>
-<li><span class="num">56</span><span><span class="name">מבט ישיר</span><span class="what">האטה תיתן זום איטי יותר. הורדת המצמוץ דורשת ייצור מחדש של כל השוט.</span></span></li>
-<li><span class="num">64</span><span><span class="name">שפתי הרבי</span><span class="what">תנועת השפתיים כבר אומרת "let us change the world". מספיק להכניס את המשפט בסאונד.</span></span></li>
-<li><span class="num">67</span><span><span class="name">הרבנית בצדודית</span><span class="what">אין בשוט הצטיירות. את האורך של 8 שניות אפשר להשיג בהאטה.</span></span></li>
+<li><span class="num">39</span><video class="med" src="m/39.mp4" poster="m/39.jpg" controls muted playsinline loop preload="none"></video><span><span class="name">נמל ברוקלין</span><span class="what">ההצטיירות נגמרת בשנייה השלישית. מציעים לחתוך אותה בעריכה ולהאט מעט את השוט.</span></span></li>
+<li><span class="num">45</span><video class="med" src="m/45.mp4" poster="m/45.jpg" controls muted playsinline loop preload="none"></video><span><span class="name">הבעל שם טוב</span><span class="what">האטה של השוט תקטין את התנועות, גם בפה.</span></span></li>
+<li><span class="num">47</span><video class="med" src="m/47.mp4" poster="m/47.jpg" controls muted playsinline loop preload="none"></video><span><span class="name">נאום האדמו"ר השישי</span><span class="what">הילוך איטי ירכך את התנועות של הריי"ץ.</span></span></li>
+<li><span class="num">52</span><video class="med" src="m/52.mp4" poster="m/52.jpg" controls muted playsinline loop preload="none"></video><span><span class="name">השולחן ושני החתנים</span><span class="what">היפוך כיוון השוט (רוורס), כך שיסתיים בגוראריה.</span></span></li>
+<li><span class="num">56</span><video class="med" src="m/56.mp4" poster="m/56.jpg" controls muted playsinline loop preload="none"></video><span><span class="name">מבט ישיר</span><span class="what">האטה תיתן זום איטי יותר. הורדת המצמוץ דורשת ייצור מחדש של כל השוט.</span></span></li>
+<li><span class="num">64</span><video class="med" src="m/64.mp4" poster="m/64.jpg" controls muted playsinline loop preload="none"></video><span><span class="name">שפתי הרבי</span><span class="what">תנועת השפתיים כבר אומרת "let us change the world". מספיק להכניס את המשפט בסאונד.</span></span></li>
+<li><span class="num">67</span><video class="med" src="m/67.mp4" poster="m/67.jpg" controls muted playsinline loop preload="none"></video><span><span class="name">הרבנית בצדודית</span><span class="what">אין בשוט הצטיירות. את האורך של 8 שניות אפשר להשיג בהאטה.</span></span></li>
 </ul>
 </div>
 
@@ -120,16 +124,16 @@ ul.shots li:last-child{border-bottom:0}
 <h2><span class="dot b"></span>להחלטה משותפת (10)</h2>
 <p class="lead">כאן נשמח לשמוע מה חשוב לכם באמת. ליד כל שוט ההמלצה שלנו.</p>
 <ul class="shots">
-<li><span class="num">15</span><span><span class="name">ברחוב בפריז</span><span class="what">בגרסה המתוקנת יש לרבי פזילה קלה. מציעים לחזור לגרסה הקודמת, שבה הבעיה היחידה הייתה מבט קרוב למצלמה.</span></span></li>
-<li><span class="num">28א</span><span><span class="name">הידיים על החבל</span><span class="what">לדעתנו השוט טוב כמו שהוא. מה מפריע לכם בו?</span></span></li>
-<li><span class="num">35</span><span><span class="name">מוקף חסידים</span><span class="what">הבקשה היא בעצם תמונה חדשה. מציעים להסתפק בתיקון צורת הזקן, שתהיה מרובעת כמו בשוט שאחריו.</span></span></li>
-<li><span class="num">36</span><span><span class="name">ספר הטלפונים</span><span class="what">דולי אין עדין אפשרי. כתיבה מחדש של הטופס בשם מלא היא עבודה גדולה לפרט שעובר על המסך בשנייה, ומציעים לוותר עליה.</span></span></li>
-<li><span class="num">43</span><span><span class="name">בין החסידים בברוקלין</span><span class="what">המראה ה"מודבק" של הראש הוא חלק מסגנון האיור. ההבדל מהשוט הקודם מכוון: עברו כעשרים עד שלושים שנה. לדעתנו השוט עובד.</span></span></li>
-<li><span class="num">50</span><span><span class="name">אבל ברחוב</span><span class="what">הסרט מאויר, לא ריאליסטי. רוצים לדבר על השאלה כמה ריאליזם נכון לסרט, ואז להחליט על השוט.</span></span></li>
-<li><span class="num">63</span><span><span class="name">חסידים חוגגים</span><span class="what">הבקשה היא שוט חדש לגמרי (חזית 770, שלט Eastern Parkway, דולי דרך הדלת, 13 שניות) במקום פריים שאושר בסטוריבורד. זה מעבר להיקף הנוכחי, ומציעים להשאיר את השוט הקיים.</span></span></li>
-<li><span class="num">66</span><span><span class="name">שוב מול המראה</span><span class="what">פיצול לשני שוטים חדשים. גם זה מעבר להיקף הנוכחי, ומציעים להשאיר את השוט הקיים.</span></span></li>
-<li><span class="num">69</span><span><span class="name">נואם לפני הנשים</span><span class="what">מציעים להאריך את שוט ה-OTS שכבר נמסר (הרבי נואם מול נשים, 13:38) ולהשתמש בו במקום השוט הזה.</span></span></li>
-<li><span class="num">71</span><span><span class="name">כוס תה</span><span class="what">לדעתנו השוט עובד. נשמח להבין מה חשוב לכם בו לפני שמייצרים מחדש.</span></span></li>
+<li><span class="num">15</span><video class="med" src="m/15.mp4" poster="m/15.jpg" controls muted playsinline loop preload="none"></video><span><span class="name">ברחוב בפריז</span><span class="what">בגרסה המתוקנת יש לרבי פזילה קלה. מציעים לחזור לגרסה הקודמת, שבה הבעיה היחידה הייתה מבט קרוב למצלמה.</span></span></li>
+<li><span class="num">28א</span><video class="med" src="m/28a.mp4" poster="m/28a.jpg" controls muted playsinline loop preload="none"></video><span><span class="name">הידיים על החבל</span><span class="what">לדעתנו השוט טוב כמו שהוא. מה מפריע לכם בו?</span></span></li>
+<li><span class="num">35</span><video class="med" src="m/35.mp4" poster="m/35.jpg" controls muted playsinline loop preload="none"></video><span><span class="name">מוקף חסידים</span><span class="what">הבקשה היא בעצם תמונה חדשה. מציעים להסתפק בתיקון צורת הזקן, שתהיה מרובעת כמו בשוט שאחריו.</span></span></li>
+<li><span class="num">36</span><video class="med" src="m/36.mp4" poster="m/36.jpg" controls muted playsinline loop preload="none"></video><span><span class="name">ספר הטלפונים</span><span class="what">דולי אין עדין אפשרי. כתיבה מחדש של הטופס בשם מלא היא עבודה גדולה לפרט שעובר על המסך בשנייה, ומציעים לוותר עליה.</span></span></li>
+<li><span class="num">43</span><video class="med" src="m/43.mp4" poster="m/43.jpg" controls muted playsinline loop preload="none"></video><span><span class="name">בין החסידים בברוקלין</span><span class="what">המראה ה"מודבק" של הראש הוא חלק מסגנון האיור. ההבדל מהשוט הקודם מכוון: עברו כעשרים עד שלושים שנה. לדעתנו השוט עובד.</span></span></li>
+<li><span class="num">50</span><video class="med" src="m/50.mp4" poster="m/50.jpg" controls muted playsinline loop preload="none"></video><span><span class="name">אבל ברחוב</span><span class="what">הסרט מאויר, לא ריאליסטי. רוצים לדבר על השאלה כמה ריאליזם נכון לסרט, ואז להחליט על השוט.</span></span></li>
+<li><span class="num">63</span><video class="med" src="m/63.mp4" poster="m/63.jpg" controls muted playsinline loop preload="none"></video><span><span class="name">חסידים חוגגים</span><span class="what">הבקשה היא שוט חדש לגמרי (חזית 770, שלט Eastern Parkway, דולי דרך הדלת, 13 שניות) במקום פריים שאושר בסטוריבורד. זה מעבר להיקף הנוכחי, ומציעים להשאיר את השוט הקיים.</span></span></li>
+<li><span class="num">66</span><video class="med" src="m/66.mp4" poster="m/66.jpg" controls muted playsinline loop preload="none"></video><span><span class="name">שוב מול המראה</span><span class="what">פיצול לשני שוטים חדשים. גם זה מעבר להיקף הנוכחי, ומציעים להשאיר את השוט הקיים.</span></span></li>
+<li><span class="num">69</span><video class="med" src="m/69.mp4" poster="m/69.jpg" controls muted playsinline loop preload="none"></video><span><span class="name">נואם לפני הנשים</span><span class="what">מציעים להאריך את שוט ה-OTS שכבר נמסר (הרבי נואם מול נשים, 13:38) ולהשתמש בו במקום השוט הזה.</span></span></li>
+<li><span class="num">71</span><video class="med" src="m/71.mp4" poster="m/71.jpg" controls muted playsinline loop preload="none"></video><span><span class="name">כוס תה</span><span class="what">לדעתנו השוט עובד. נשמח להבין מה חשוב לכם בו לפני שמייצרים מחדש.</span></span></li>
 </ul>
 </div>
 
@@ -137,13 +141,13 @@ ul.shots li:last-child{border-bottom:0}
 <h2><span class="dot n"></span>מציעים להשאיר כמו שזה (7)</h2>
 <p class="lead">שוטים שלדעתנו כבר עובדים. ייצור מחדש עלול לקלקל את מה שטוב בהם.</p>
 <ul class="shots">
-<li><span class="num">25</span><span><span class="name">הרבנית וחברה בפריז</span><span class="what">מציעים לחזור לגרסה הקודמת. הפרחים על הכובע והצוואר הם פרט קטן, ותיקון שלהם יחייב ייצור מחדש.</span></span></li>
-<li><span class="num">46</span><span><span class="name">יורד מן האונייה</span><span class="what">לדעתנו החסידים לא נראים זהים, והשוט עובד כמו שהוא.</span></span></li>
-<li><span class="num">57</span><span><span class="name">הרב גוראריה</span><span class="what">סדר ההצטיירות (הרקע לפניו) כמעט לא מורגש בצפייה.</span></span></li>
-<li><span class="num">59</span><span><span class="name">חוזר עם החסידים</span><span class="what">הזקן והפנים עשויים בסגנון האיור של הסרט. לדעתנו השוט עובד.</span></span></li>
-<li><span class="num">60</span><span><span class="name">שיחה בבית</span><span class="what">בהשוואה לשוט שאחריו הוא נראה לנו אותו אדם.</span></span></li>
-<li><span class="num">61</span><span><span class="name">החסידים שרים</span><span class="what">לדעתנו החסידים מגוונים מספיק, והשוט עובד.</span></span></li>
-<li><span class="num">77</span><span><span class="name">תנועה לאורך השוט</span><span class="what">יש בשוט זום אין קטן לכל אורכו. שינוי התזמון יורגש מעט מאוד.</span></span></li>
+<li><span class="num">25</span><video class="med" src="m/25.mp4" poster="m/25.jpg" controls muted playsinline loop preload="none"></video><span><span class="name">הרבנית וחברה בפריז</span><span class="what">מציעים לחזור לגרסה הקודמת. הפרחים על הכובע והצוואר הם פרט קטן, ותיקון שלהם יחייב ייצור מחדש.</span></span></li>
+<li><span class="num">46</span><video class="med" src="m/46.mp4" poster="m/46.jpg" controls muted playsinline loop preload="none"></video><span><span class="name">יורד מן האונייה</span><span class="what">לדעתנו החסידים לא נראים זהים, והשוט עובד כמו שהוא.</span></span></li>
+<li><span class="num">57</span><video class="med" src="m/57.mp4" poster="m/57.jpg" controls muted playsinline loop preload="none"></video><span><span class="name">הרב גוראריה</span><span class="what">סדר ההצטיירות (הרקע לפניו) כמעט לא מורגש בצפייה.</span></span></li>
+<li><span class="num">59</span><video class="med" src="m/59.mp4" poster="m/59.jpg" controls muted playsinline loop preload="none"></video><span><span class="name">חוזר עם החסידים</span><span class="what">הזקן והפנים עשויים בסגנון האיור של הסרט. לדעתנו השוט עובד.</span></span></li>
+<li><span class="num">60</span><video class="med" src="m/60.mp4" poster="m/60.jpg" controls muted playsinline loop preload="none"></video><span><span class="name">שיחה בבית</span><span class="what">בהשוואה לשוט שאחריו הוא נראה לנו אותו אדם.</span></span></li>
+<li><span class="num">61</span><video class="med" src="m/61.mp4" poster="m/61.jpg" controls muted playsinline loop preload="none"></video><span><span class="name">החסידים שרים</span><span class="what">לדעתנו החסידים מגוונים מספיק, והשוט עובד.</span></span></li>
+<li><span class="num">77</span><video class="med" src="m/77.mp4" poster="m/77.jpg" controls muted playsinline loop preload="none"></video><span><span class="name">תנועה לאורך השוט</span><span class="what">יש בשוט זום אין קטן לכל אורכו. שינוי התזמון יורגש מעט מאוד.</span></span></li>
 </ul>
 </div>
 
@@ -152,10 +156,6 @@ ul.shots li:last-child{border-bottom:0}
 <p class="inline">13A (לא שמיש), 44א (לא בשימוש), 55 (תמונה מבוטלת), 62 (סבבה), 75 (מבוטל), 76א (מבוטל).</p>
 </div>
 
-<div class="card">
-<h2><span class="dot a"></span>השוטים בצבע</h2>
-<p class="inline">מההכתרה והלאה כל שוט צבעוני מקבל פרלקס עדין: הרקע והדמויות זזים בשכבות נפרדות, והמצלמה נכנסת לאט. הערות על תנועה בצבע מתבטלות בזכות זה. הערות על התמונה עצמה נתקן קודם, ורק אחר כך נריץ את הפרלקס. 79 ו-84 נכנסים לפרלקס לפי ההערה (סטיל עם דולי).</p>
-</div>
 
 <p class="sub" style="margin-top:28px">אחרי שנחליט יחד על "להחלטה משותפת" נעדכן את הרשימה ונצא לעבודה.</p>
 </div>
