@@ -36,6 +36,8 @@ ul.shots li:last-child{border-bottom:0}
 .req{display:block;color:var(--muted);font-size:13px;margin-top:2px}
 .inline{font-size:15px}
 .g{background:var(--g)}.b{background:var(--b)}.o{background:var(--o)}.n{background:var(--n)}.a{background:var(--accent)}
+.done{display:inline-block;background:var(--g);color:#fff;font-size:12px;font-weight:700;border-radius:6px;padding:1px 8px;margin-inline-start:8px;vertical-align:middle}
+li.isdone .name{text-decoration:none}
 </style>
 </head>
 <body>
@@ -84,7 +86,7 @@ ul.shots li:last-child{border-bottom:0}
 <p class="lead">כאן ההערה נכונה ואנחנו מבצעים אותה.</p>
 <ul class="shots">
 <li><span class="num">פתיח</span><span class="med none"></span><span><span class="name">הכיתוב בפתיח</span><span class="what">נעצב מחדש את הכיתוב ונתאים זמני נשימה. נשמח לרפרנס מכם לסגנון ולקצב.</span></span></li>
-<li><span class="num">6</span><video class="med" src="m/6.mp4" poster="m/6.jpg" controls muted playsinline loop preload="none"></video><span><span class="name">מול מפת העולם</span><span class="what">נתאים את סגנון הרישום לשאר השוטים.</span></span></li>
+<li class="isdone"><span class="num">6</span><video class="med" src="m/6.mp4" poster="m/6.jpg" controls muted playsinline loop preload="none"></video><span><span class="name">מול מפת העולם</span><span class="done">✓ תוקן 6.12</span><span class="what">נתאים את סגנון הרישום לשאר השוטים.</span></span></li>
 <li><span class="num">23</span><video class="med" src="m/23.mp4" poster="m/23.jpg" controls muted playsinline loop preload="none"></video><span><span class="name">החתן והכלה תחת החופה</span><span class="what">נתקן את הפנים של הכלה, שתהיה קרובה יותר לחיה מושקה ופחות "דוגמנית".</span></span></li>
 <li><span class="num">27</span><video class="med" src="m/27.mp4" poster="m/27.jpg" controls muted playsinline loop preload="none"></video><span><span class="name">ההזמנה לחתונה</span><span class="what">היד ניתקת מהשרוול בזמן הוצאת המכתב. נייצר מחדש.</span></span></li>
 <li><span class="num">28ב</span><video class="med" src="m/28b.mp4" poster="m/28b.jpg" controls muted playsinline loop preload="none"></video><span><span class="name">הוא מושך אותה</span><span class="what">הוא יזוז אחורה כשהוא מושך אותה, והדמויות שמסביב יזוזו מעט.</span></span></li>
