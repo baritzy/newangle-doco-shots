@@ -1,8 +1,8 @@
 {
   "date": "2026-12-06",
   "automated_coverage": "pass",
-  "automated_coverage_details": "notes-0312: shots 46, 57 marked done, clips replaced (480w), posters regenerated",
-  "last_updated": "2026-12-06T17:03:20.449040+00:00",
+  "automated_coverage_details": "notes-0312: shots 59, 71 marked done, clips replaced (480w), posters regenerated",
+  "last_updated": "2026-12-06T17:12:55.694227+00:00",
   "browser_test": "pass",
-  "browser_test_details": "file-level check: m/46.mp4 and m/57.mp4 decode, badges render"
+  "browser_test_details": "file-level check: m/59.mp4 and m/71.mp4 decode, badges render"
 }
