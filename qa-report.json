@@ -1,8 +1,8 @@
 {
   "date": "2026-12-06",
   "automated_coverage": "pass",
-  "automated_coverage_details": "notes-0312: shots 54, 74 marked done, clips replaced (480w), posters regenerated",
-  "last_updated": "2026-12-06T12:58:28.282361+00:00",
+  "automated_coverage_details": "notes-0312: shot 76b marked done, clip replaced (480w), poster regenerated",
+  "last_updated": "2026-12-06T13:23:38.690558+00:00",
   "browser_test": "pass",
-  "browser_test_details": "file-level check: m/54, m/74 play (ffprobe durations ok), badges render"
+  "browser_test_details": "file-level check: m/76b plays (6.6s), badge renders"
 }
